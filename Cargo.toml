@@ -1,20 +1,28 @@
 [package]
 name = "nano_clock"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2024"
+rust-version = "1.85"
 authors = ["Vladislav Feuerbach <feuerbachvladislav@gmail.com>"]
-description = "Ultra-fast and accurate nanosecond-level timing utilities"
+description = "Unix timestamp to calendar date and HTTP Date header in a few nanoseconds"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/TachyonConcepts/NanoClock"
 readme = "README.md"
-keywords = ["time", "perfomance", "clock", "nanosecond", "date"]
+keywords = ["date", "time", "http", "performance", "no-alloc"]
+categories = ["date-and-time", "web-programming::http-server"]
 
-[dependencies]
-libc = { version = "0.2", features = ["extra_traits"] }
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
-[profile.release]
-opt-level = 3
-codegen-units = 1
-lto = "fat"
-panic = "abort"
-incremental = false
+[dev-dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["alloc"] }
+criterion = "0.7.0"
+date_header = "1.0.5"
+datealgo = "0.2.2"
+httpdate = "1"
+jiff = "1.1.0"
+time = { version = "0.3.45", features = ["formatting", "macros"] }
+
+[[bench]]
+name = "speed"
+harness = false
