@@ -172,7 +172,8 @@ not for debugging. It turned out it was not for speed either.
 
 ## Minimum Rust version
 
-1.85 (edition 2024).
+1.85 (edition 2024). That is for the library itself; the tests and
+benchmarks bring along the other crates, and some of them want newer Rust.
 
 ## License
 

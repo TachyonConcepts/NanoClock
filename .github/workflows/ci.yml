@@ -61,8 +61,10 @@ jobs:
           targets: wasm32-unknown-unknown
       - run: cargo build --target wasm32-unknown-unknown
 
+  # The promise is that the library builds on 1.85. Tests and benchmarks
+  # pull in the contenders, and those want newer compilers.
   msrv:
-    name: test (Rust 1.85)
+    name: build (Rust 1.85)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,7 +74,7 @@ jobs:
         with:
           toolchain: "1.85"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: cargo test
+      - run: cargo build
 
   lint:
     name: fmt, clippy, docs

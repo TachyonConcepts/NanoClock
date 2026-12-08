@@ -30,9 +30,9 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-CI runs these on Linux (x86_64, ARM and 32-bit), macOS, Windows, wasm and
-Rust 1.85, and checks the public API against the last release for breaking
-changes.
+CI runs these on Linux (x86_64, ARM and 32-bit), macOS and Windows, builds
+for wasm and with Rust 1.85, and checks the public API against the last
+release for breaking changes.
 
 ## License
 

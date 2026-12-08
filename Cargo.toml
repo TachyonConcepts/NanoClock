@@ -22,7 +22,7 @@ date_header = "1.0.5"
 datealgo = "0.2.2"
 httpdate = "1"
 jiff = "1.1.0"
-time = { version = "0.3.45", features = ["formatting", "macros"] }
+time = { version = "0.3.47", features = ["formatting", "macros"] }
 
 [[bench]]
 name = "speed"
