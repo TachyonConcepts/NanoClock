@@ -95,9 +95,16 @@ fn clocks(c: &mut Criterion) {
     let mut g = c.benchmark_group("clock reads");
     g.bench_function("nano_clock::unix_time", |b| b.iter(nano_clock::unix_time));
     g.bench_function("SystemTime::now", |b| {
-        b.iter(|| SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs())
+        b.iter(|| {
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_secs()
+        })
     });
-    g.bench_function("nano_clock::monotonic_nanos", |b| b.iter(nano_clock::monotonic_nanos));
+    g.bench_function("nano_clock::monotonic_nanos", |b| {
+        b.iter(nano_clock::monotonic_nanos)
+    });
     g.bench_function("Instant::now", |b| b.iter(Instant::now));
     g.finish();
 }

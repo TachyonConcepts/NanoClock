@@ -1,20 +1,49 @@
 use nano_clock::DateTime;
 
 fn dt(year: i64, month: u8, day: u8, hour: u8, minute: u8, second: u8, weekday: u8) -> DateTime {
-    DateTime { year, month, day, hour, minute, second, weekday }
+    DateTime {
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        second,
+        weekday,
+    }
 }
 
 #[test]
 fn known_dates() {
     assert_eq!(DateTime::from_unix(0), dt(1970, 1, 1, 0, 0, 0, 4));
     assert_eq!(DateTime::from_unix(-1), dt(1969, 12, 31, 23, 59, 59, 3));
-    assert_eq!(DateTime::from_unix(784_111_777), dt(1994, 11, 6, 8, 49, 37, 0));
-    assert_eq!(DateTime::from_unix(951_782_400), dt(2000, 2, 29, 0, 0, 0, 2));
-    assert_eq!(DateTime::from_unix(2_147_483_648), dt(2038, 1, 19, 3, 14, 8, 2));
-    assert_eq!(DateTime::from_unix(4_107_456_000), dt(2100, 2, 28, 0, 0, 0, 0));
-    assert_eq!(DateTime::from_unix(4_107_542_400), dt(2100, 3, 1, 0, 0, 0, 1));
-    assert_eq!(DateTime::from_unix(253_402_300_799), dt(9999, 12, 31, 23, 59, 59, 5));
-    assert_eq!(DateTime::from_unix(-62_135_596_800), dt(1, 1, 1, 0, 0, 0, 1));
+    assert_eq!(
+        DateTime::from_unix(784_111_777),
+        dt(1994, 11, 6, 8, 49, 37, 0)
+    );
+    assert_eq!(
+        DateTime::from_unix(951_782_400),
+        dt(2000, 2, 29, 0, 0, 0, 2)
+    );
+    assert_eq!(
+        DateTime::from_unix(2_147_483_648),
+        dt(2038, 1, 19, 3, 14, 8, 2)
+    );
+    assert_eq!(
+        DateTime::from_unix(4_107_456_000),
+        dt(2100, 2, 28, 0, 0, 0, 0)
+    );
+    assert_eq!(
+        DateTime::from_unix(4_107_542_400),
+        dt(2100, 3, 1, 0, 0, 0, 1)
+    );
+    assert_eq!(
+        DateTime::from_unix(253_402_300_799),
+        dt(9999, 12, 31, 23, 59, 59, 5)
+    );
+    assert_eq!(
+        DateTime::from_unix(-62_135_596_800),
+        dt(1, 1, 1, 0, 0, 0, 1)
+    );
 }
 
 fn is_leap(year: i64) -> bool {

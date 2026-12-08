@@ -65,6 +65,9 @@ fn same_header_as_hyper() {
     let ours = nano_clock::HttpDate::now();
     // Both read the clock; allow for a second boundary in between.
     let theirs = httpdate::parse_http_date(std::str::from_utf8(&hyper.bytes).unwrap()).unwrap();
-    let theirs = theirs.duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() as i64;
+    let theirs = theirs
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64;
     assert!((ours.timestamp() - theirs).abs() <= 1);
 }

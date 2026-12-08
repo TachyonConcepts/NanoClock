@@ -1,0 +1,29 @@
+name: Bug
+description: A wrong date, wrong bytes, a panic, or it does not build somewhere.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: >
+        The timestamp, what you got and what you expected. A timestamp and two
+        strings are the best bug report there is.
+      placeholder: |
+        write_http_date(784111777) gives "..."
+        expected "Sun, 06 Nov 1994 08:49:37 GMT"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: nano_clock version
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: OS, CPU architecture, and `rustc -V`.
+      placeholder: Linux x86_64, rustc 1.91.0

@@ -23,7 +23,11 @@ fn matches_httpdate_crate() {
         x ^= x >> 7;
         x ^= x << 17;
         // Mostly the whole four-digit range, some of it around today.
-        let secs = if i % 4 == 0 { 1_700_000_000 + x % 400_000_000 } else { x % 253_402_300_800 };
+        let secs = if i % 4 == 0 {
+            1_700_000_000 + x % 400_000_000
+        } else {
+            x % 253_402_300_800
+        };
         let expected = httpdate::fmt_http_date(UNIX_EPOCH + Duration::from_secs(secs));
         assert_eq!(&format(secs as i64)[..], expected.as_bytes(), "secs {secs}");
     }
@@ -35,7 +39,10 @@ fn years_outside_four_digits_do_not_panic() {
     assert_eq!(&format(253_402_300_800)[..16], b"Sat, 01 Jan 0000");
     for secs in [i64::MIN, -1 << 40, 1 << 40, i64::MAX] {
         let s = format(secs);
-        assert!(s.iter().all(|&b| b.is_ascii_graphic() || b == b' '), "{s:?}");
+        assert!(
+            s.iter().all(|&b| b.is_ascii_graphic() || b == b' '),
+            "{s:?}"
+        );
         assert_eq!(&s[25..], b" GMT");
     }
 }

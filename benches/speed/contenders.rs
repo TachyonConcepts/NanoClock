@@ -15,7 +15,9 @@ pub type Fields = (i64, u8, u8, u8, u8, u8, u8);
 
 pub fn nano_clock_fields(t: i64) -> Fields {
     let d = nano_clock::DateTime::from_unix(t);
-    (d.year, d.month, d.day, d.hour, d.minute, d.second, d.weekday)
+    (
+        d.year, d.month, d.day, d.hour, d.minute, d.second, d.weekday,
+    )
 }
 
 pub fn datealgo_fields(t: i64) -> Fields {
@@ -130,7 +132,10 @@ pub struct HyperDate {
 
 impl HyperDate {
     pub fn new() -> HyperDate {
-        let mut date = HyperDate { bytes: [0; 29], next_update: UNIX_EPOCH };
+        let mut date = HyperDate {
+            bytes: [0; 29],
+            next_update: UNIX_EPOCH,
+        };
         date.check();
         date
     }
@@ -138,7 +143,10 @@ impl HyperDate {
     pub fn check(&mut self) {
         let now = SystemTime::now();
         if now > self.next_update {
-            let nanos = now.duration_since(UNIX_EPOCH).unwrap_or_default().subsec_nanos();
+            let nanos = now
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .subsec_nanos();
             write!(&mut self.bytes[..], "{}", httpdate::HttpDate::from(now)).unwrap();
             self.next_update = now + Duration::new(1, 0) - Duration::from_nanos(u64::from(nanos));
         }
@@ -164,7 +172,9 @@ pub mod v1 {
         t
     };
 
-    const WEEKDAYS: [[u8; 3]; 7] = [*b"Sun", *b"Mon", *b"Tue", *b"Wed", *b"Thu", *b"Fri", *b"Sat"];
+    const WEEKDAYS: [[u8; 3]; 7] = [
+        *b"Sun", *b"Mon", *b"Tue", *b"Wed", *b"Thu", *b"Fri", *b"Sat",
+    ];
 
     const MONTHS: [[u8; 3]; 12] = [
         *b"Jan", *b"Feb", *b"Mar", *b"Apr", *b"May", *b"Jun", *b"Jul", *b"Aug", *b"Sep", *b"Oct",

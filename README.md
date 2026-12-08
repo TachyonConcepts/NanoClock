@@ -1,5 +1,15 @@
 # nano_clock
 
+[![crates.io](https://img.shields.io/crates/v/nano_clock.svg)](https://crates.io/crates/nano_clock)
+[![docs.rs](https://img.shields.io/docsrs/nano_clock)](https://docs.rs/nano_clock)
+[![CI](https://github.com/TachyonConcepts/NanoClock/actions/workflows/ci.yml/badge.svg)](https://github.com/TachyonConcepts/NanoClock/actions/workflows/ci.yml)
+[![Benchmarks](https://github.com/TachyonConcepts/NanoClock/actions/workflows/bench.yml/badge.svg)](https://github.com/TachyonConcepts/NanoClock/actions/workflows/bench.yml)
+[![speed](https://img.shields.io/badge/speed-fastest_until_proven_otherwise-brightgreen)](#speed)
+[![downloads](https://img.shields.io/crates/d/nano_clock.svg)](https://crates.io/crates/nano_clock)
+[![MSRV](https://img.shields.io/badge/MSRV-1.85-blue)](#minimum-rust-version)
+[![license](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-blue)](#license)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TachyonConcepts/NanoClock/badge)](https://scorecard.dev/viewer/?uri=github.com/TachyonConcepts/NanoClock)
+
 Unix timestamp to calendar date and HTTP `Date` header in a few nanoseconds.
 No allocations, no `String`, no `chrono`, no nonsense.
 
@@ -57,6 +67,12 @@ seconds every call, so nothing carries over from the previous one.
 
 Measured with criterion on an i9-10900KF, Windows 10 and Ubuntu 24.04 under
 WSL2. Nanoseconds per call, lower is better.
+
+One machine proves little, so GitHub runs the same benchmark on its Linux
+(x86_64 and ARM), macOS and Windows machines after every change to the code.
+The tables are on the summary page of each
+[Benchmarks run](https://github.com/TachyonConcepts/NanoClock/actions/workflows/bench.yml).
+Shared runners are noisy, so trust the order more than the digits.
 
 **Timestamp to date fields** (year, month, day, hour, minute, second, weekday)
 

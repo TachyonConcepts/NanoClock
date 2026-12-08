@@ -10,6 +10,7 @@ repository = "https://github.com/TachyonConcepts/NanoClock"
 readme = "README.md"
 keywords = ["date", "time", "http", "performance", "no-alloc"]
 categories = ["date-and-time", "web-programming::http-server"]
+exclude = [".github/"]
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

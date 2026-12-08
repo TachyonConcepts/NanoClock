@@ -1,0 +1,41 @@
+name: Something is faster
+description: The README says "the fastest until proven otherwise". Here is the proof otherwise.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nice. The quickest way to settle it is a PR that adds the contender to
+        `benches/speed/contenders.rs`, plus a line in `tests/contenders.rs` so
+        we know it writes the same bytes. An issue is fine too.
+  - type: input
+    id: what
+    attributes:
+      label: What is faster
+      description: A crate, a function, an algorithm, a trick.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Faster at
+      multiple: true
+      options:
+        - timestamp to date fields
+        - timestamp to HTTP date
+        - Date header per response
+        - clock reads
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      description: Output of `cargo bench --bench speed` or of your own benchmark, and the CPU it ran on.
+      render: text
+  - type: checkboxes
+    id: same
+    attributes:
+      label: Fair race
+      options:
+        - label: It gives the same result as nano_clock for the same timestamps

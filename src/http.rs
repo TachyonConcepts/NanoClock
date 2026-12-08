@@ -111,7 +111,11 @@ pub fn write_http_date(secs: i64, out: &mut [u8; HTTP_DATE_LEN]) {
     store(out, 16, time << 8 | b' ' as u64);
     // " GMT" is hardcoded because we don't do timezones here. Ain't nobody got
     // time for that. Bytes 21..24 get written twice, with the same values.
-    store(out, 21, time >> 32 | (u32::from_le_bytes(*b" GMT") as u64) << 32);
+    store(
+        out,
+        21,
+        time >> 32 | (u32::from_le_bytes(*b" GMT") as u64) << 32,
+    );
 }
 
 const LINE: &[u8; 37] = b"Date: Thu, 01 Jan 1970 00:00:00 GMT\r\n";
@@ -190,7 +194,9 @@ impl HttpDate {
     /// The date alone, e.g. `Sun, 06 Nov 1994 08:49:37 GMT`.
     #[inline]
     pub fn as_bytes(&self) -> &[u8; HTTP_DATE_LEN] {
-        self.line[DATE_AT..DATE_AT + HTTP_DATE_LEN].try_into().unwrap()
+        self.line[DATE_AT..DATE_AT + HTTP_DATE_LEN]
+            .try_into()
+            .unwrap()
     }
 
     /// The whole header line, `Date: Sun, 06 Nov 1994 08:49:37 GMT\r\n`.
